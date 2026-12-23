@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>물리 장인 | 물리 학습 플랫폼</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f8;--card:#fff;--ink:#14213d;--muted:#5d6b85;--line:#d9e0ee;--purple:#2446d8;--mark:#ffdf4d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font-family:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all;
+  background:var(--bg) linear-gradient(#dbe3f1 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(#dde5f2 1px,transparent 1px),linear-gradient(90deg,#dde5f2 1px,transparent 1px)}
+.wrap{max-width:760px;margin:auto;padding:0 16px}
+header{padding:calc(28px + env(safe-area-inset-top)) 0 18px}
+.brand{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:4px 10px}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.25;margin:14px 0 6px;letter-spacing:-.03em}
+h1 mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit}
+.subtitle{margin:0;color:var(--muted);font-size:15px}
+main{margin-bottom:48px}
+.panel{padding:0}
+.nav-tabs{display:flex;gap:4px;background:var(--ink);padding:6px;border-radius:16px;margin-bottom:16px}
+.nav-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:#aeb9d4;padding:10px 4px;border-radius:11px;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.nav-tab i{font-style:normal}
+.nav-tab.active{background:var(--mark);color:var(--ink)}
+.tab-content{display:none;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:20px;box-shadow:6px 6px 0 #14213d1f}
+.tab-content.active{display:block}
+.tab-content h3{line-height:1.45}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+select,option,input,textarea{font:16px inherit;font-family:inherit;color:var(--ink)!important;-webkit-text-fill-color:var(--ink);background-color:#fff}
+select,input[type=text],textarea{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;max-width:100%}
+textarea{width:100%;resize:vertical;line-height:1.55}
+::placeholder{color:var(--muted);-webkit-text-fill-color:var(--muted)}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+input[type=text]{flex:1 1 220px}
+input[type=range]{accent-color:var(--purple);background:transparent;flex:1;min-width:100px}
+.param-group{display:flex;flex:1 1 280px;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.param-group span{color:var(--purple);min-width:28px}
+button,.btn{border:0;border-radius:12px;background:var(--purple);color:#fff;padding:12px 18px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.secondary{background:#e6ebf5;color:var(--ink)}
+button:disabled{cursor:default}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button.chip{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.field{display:block;font-size:18px;font-weight:800;margin-bottom:10px}
+canvas{width:100%;display:block;border:1.5px solid var(--line);border-radius:14px;background:#fff linear-gradient(#edf1f9 1px,transparent 1px);background-image:linear-gradient(#edf1f9 1px,transparent 1px),linear-gradient(90deg,#edf1f9 1px,transparent 1px);background-size:20px 20px}
+.info-bar{font:12px ui-monospace,monospace;background:var(--ink);color:#fff;border-radius:10px;padding:9px 12px;margin:8px 0 10px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.card h3{font-size:16px;margin:0 0 12px}
+.tag{display:inline-block;background:var(--mark);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:800;margin-bottom:10px}
+.quiz-option{display:flex;justify-content:flex-start;width:100%;text-align:left;margin:8px 0;background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.quiz-option.correct{background:#d9f7e3;border-color:#2b9d5a}
+.quiz-option.wrong{background:#ffe1e1;border-color:#d64545}
+.explanation,.pitfall{display:none;border-radius:12px;padding:13px 15px;margin-top:10px;font-size:14px;white-space:pre-line}
+.explanation{background:#edf2ff}.pitfall{background:#fff6cc}
+.empty-state{text-align:center;color:var(--muted);font-size:14px;padding:28px 12px}
+@media (max-width:560px){.nav-tab{flex-direction:column;gap:0;font-size:12px;padding:7px 2px}.tab-content{padding:16px}}
+.figure{display:block;width:100%;max-width:440px;margin:0 auto 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.sec{margin-top:12px}.sec b{display:block;margin-bottom:4px}.sec ul,.sec ol{margin:0;padding-left:20px}.sec li{margin-bottom:5px}
+.explanation{white-space:normal}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:2px 3px;white-space:nowrap}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}.frac>span:last-child{padding:0 4px}
+var{font-family:"Times New Roman","Noto Serif",serif;font-style:italic;font-size:1.12em}
+sub,sup{font-size:.72em;line-height:0}sub{vertical-align:-.28em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">PHYSICS MASTER · 물리 장인</div>
+    <h1>필요한 물리 문제,<br><mark>찾아서 바로 풀기</mark></h1>
+    <p class="subtitle">문제 풀이, 운동 실험, 영상 검색</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <div class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-tab="problem" aria-label="문제 풀기"><i>📝</i>문제</button>
+      <button type="button" class="nav-tab" data-tab="video" aria-label="영상 검색"><i>🔍</i>영상</button>
+      <button type="button" class="nav-tab" data-tab="simulation" aria-label="시뮬레이션"><i>🧪</i>실험</button>
+    </div>
+
+    <!-- 1. 영상 검색 탭 -->
+    <div id="tab-video" class="tab-content">
+      <label class="field" for="videoQuery">어떤 영상을 찾나요?</label>
+      <div class="controls"><input type="text" id="videoQuery" maxlength="200" placeholder="예: 패러데이 법칙에서 유도 전류 방향 정하기"></div>
+      <div class="controls">
+        <select id="videoCategory" aria-label="영상 유형">
+          <option value="">유형 전체</option><option value="개념 강의">개념 설명</option><option value="기출 문제 풀이">문제 풀이 (기출)</option><option value="실험">실험 영상</option><option value="애니메이션">애니메이션 설명</option>
+        </select>
+        <select id="videoLevel" aria-label="수준">
+          <option value="">수준 전체</option><option value="중학 과학">중학생</option><option value="고등 물리학">고등학생</option><option value="수능">수능 대비</option><option value="대학 일반물리">대학 일반물리</option>
+        </select>
+      </div>
+      <div class="controls">
+        <button type="button" id="btnVideoSearch" style="flex:1">YouTube 검색 링크</button>
+      </div>
+      <div id="videoOutput" class="empty-state">검색어를 적고 버튼을 누르면 YouTube 링크를 만들어 드립니다.</div>
+    </div>
+
+    <!-- 2. AI 문제 생성 탭 -->
+    <div id="tab-problem" class="tab-content active">
+      <label class="field" for="quizRequest">어떤 개념을 연습할까요?</label>
+      <div class="controls"><input type="text" id="quizRequest" maxlength="100" placeholder="예: 빗면, 전자기 유도, 광전 효과"></div>
+      <div class="controls">
+        <select id="quizUnit" aria-label="단원"><option value="">전체 단원</option><option>운동</option><option>힘과 에너지</option><option>열</option><option>전자기</option><option>파동과 빛</option><option>현대 물리</option></select>
+        <select id="quizLevel" aria-label="난이도"><option value="">전체 난이도</option><option>기초</option><option>응용</option><option>심화</option></select>
+      </div>
+      <div class="controls"><button type="button" id="btnFind" style="flex:1">🔎 문제 찾기</button></div>
+      <div class="controls"><button type="button" class="secondary" id="btnFresh" style="flex:1">🔁 이 개념으로 새 문제 5개 풀기</button></div>
+      <div class="card"><h3>📚 문제를 더 풀 수 있는 사이트</h3>
+        <p><a href="https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperList.ebs" target="_blank" rel="noopener">EBSi 기출문제</a>: 수능·모의고사 기출 (출력은 로그인 필요)</p>
+        <p><a href="https://phet.colorado.edu/ko/" target="_blank" rel="noopener">PhET 시뮬레이션</a>: 물리 가상 실험</p>
+        <p><a id="webSearch" href="https://www.google.com/search?q=%EB%AC%BC%EB%A6%AC+%EA%B8%B0%EC%B6%9C%EB%AC%B8%EC%A0%9C" target="_blank" rel="noopener">검색어로 Google에서 문제 찾기</a></p>
+      </div>
+      <div id="aiProblemOutput"></div>
+    </div>
+
+    <!-- 4. 시뮬레이션 탭 (세세한 파라미터 조절 슬라이더 탑재) -->
+    <div id="tab-simulation" class="tab-content">
+      <div class="controls">
+        <label>실험 선택:
+          <select id="simSelect">
+            <option value="acc">등가속도 직선 운동</option>
+            <option value="projectile">포물선 운동</option>
+            <option value="pendulum">단진자 운동</option>
+            <option value="freefall">자유 낙하 & 공기 저항</option>
+            <option value="circular">등속 원운동 & 구심력</option>
+            <option value="wave">파동 중첩 & 간섭</option>
+          </select>
+        </label>
+        <label>배속:
+          <select id="simSpeed">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </label>
+        <button type="button" id="btnSimPlay">▶ 실행</button>
+        <button type="button" id="btnSimReset" class="secondary">↺ 초기화</button>
+      </div>
+
+      <!-- 세부 변수 조절 슬라이더 영역 -->
+      <div class="controls" id="simParamsArea"></div>
+
+      <div class="canvas-container"><canvas id="simCanvas" height="220"></canvas></div>
+      <div class="info-bar" id="simInfo">t = 0.00s | 실험 준비 완료</div>
+      <div class="canvas-container"><canvas id="graphCanvas" height="120"></canvas></div>
+    </div>
+
+    </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id);
+  const esc = v => v.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // 분수를 위아래로 표시. 입력은 ⟦분자|분모⟧, 숫자 분수(1/2), (a)/(b). 단위(m/s)는 그대로 둠
+  const fr = (a, b) => `<span class="frac" role="math" aria-label="${b.replace(/<[^>]*>/g, '')} 분의 ${a.replace(/<[^>]*>/g, '')}"><span>${a}</span><span>${b}</span></span>`;
+  // 컴퓨터식 입력(*, x, -, sqrt, <=)을 교과서 기호와 띄어쓰기로
+  function textbook(t) {
+    return t
+      .replace(/<->/g, '↔').replace(/->/g, '→').replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/!=/g, '≠').replace(/\+\/?-/g, '±')
+      .replace(/sqrt\s*(?=\()/g, '√')
+      .replace(/([\w)⟧²³])\s*\*\s*(?=[\w(√⟦])/g, '$1×')
+      .replace(/(\d)\s*x\s*(?=\d)/g, '$1×')
+      .replace(/\S*=\S*/g, w => w.replace(/([A-Za-z\d₀-₉²³)⟧])-(?=[A-Za-z\d(√⟦])/g, '$1−'))
+      .replace(/(\d)-(?=\d)/g, '$1−')
+      .replace(/([\w)⟧}²³₀-₉]) - (?=[\w(√⟦])/g, '$1 − ')
+      .replace(/(^|[\s=(×÷+^|⟦,])-(?=[\d(√⟦])/g, '$1−')
+      .replace(/([\w)\]}⟧²³⁰¹⁴-⁹₀-₉%])[ \t]*([=+−×÷≤≥≠≈→])[ \t]*(?=[\w(√⟦−Δπμθλω])/g, (m, a, op) => `${a} ${op} `)
+      .replace(/\^\(([^()]*)\)|\^([−+]?[\w.]+)/g, m => m.replace(/ /g, ''));
+  }
+  // 아래 첨자: T_c, v_{0}, T₁ → 교과서 모양
+  const SUB = /([A-Za-zΔΑ-ω])(?:_\{([^{}⟦⟧|<>]+)\}|_([A-Za-z0-9]+|최대|최소|마찰|알짜|전체)|([₀-₉ₐₑₒₓₕₖₗₘₙₚₛₜ]+))/g;
+  const plain = c => c.normalize('NFKC');
+  const svgSub = svg => svg.replace(/>([^<]+)</g, (m, t) => '>' + t.replace(SUB, (x, v, a, b, u) =>
+    `<tspan font-style="italic">${v}</tspan><tspan font-size="70%" dy="4">${a || b || plain(u)}</tspan><tspan dy="-4">\u200B</tspan>`) + '<');
+  function math(value) {
+    let h = esc(textbook(String(value)))
+      .replace(/\^\(([^()⟦⟧]+)\)|\^([−+]?(?:\d+(?:\.\d+)?|[A-Za-z]))/g, (m, a, b) => `<sup>${a || b}</sup>`)
+      .replace(/\(([^()⟦⟧|]+)\)\s*\/\s*\(([^()⟦⟧|]+)\)/g, '⟦$1|$2⟧')
+      .replace(/(^|[^\w.\/^])(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(?![\d\/]|\.\d)/g, '$1⟦$2|$3⟧');
+    for (let prev = ''; prev !== h;) { prev = h; h = h.replace(/⟦([^⟦⟧|]*)\|([^⟦⟧|]*)⟧/g, (m, a, b) => fr(a, b).replace(/\|/g, '&#124;')); }
+    return h.replace(SUB, (m, v, a, b, u) => {
+      const x = a || b || plain(u);
+      return `<var>${v}</var><sub>${/^[A-Za-z]+$/.test(x) ? `<var>${x}</var>` : x}</sub>`;
+    });
+  }
+
+  // 탭 제어 (에러 방지 렌더링)
+  const tabs = document.querySelectorAll('.nav-tab');
+  const contents = document.querySelectorAll('.tab-content');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      const target = $('tab-' + tab.dataset.tab);
+      if (target) target.classList.add('active');
+      if (tab.dataset.tab === 'simulation') {
+        setTimeout(initSimulation, 50);
+      }
+    });
+  });
+
+  // 1. 영상 검색
+  const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  const link = (href, label) => `<a class="btn" style="text-decoration:none;margin:4px 6px 0 0" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  function videoInput() {
+    const q = $('videoQuery').value.trim();
+    if (!q) { const o = $('videoOutput'); o.className = 'empty-state'; o.textContent = '검색어를 입력하세요!'; return null; }
+    return { q, type: $('videoCategory').value, level: $('videoLevel').value };
+  }
+  $('btnVideoSearch').addEventListener('click', () => {
+    const v = videoInput(); if (!v) return;
+    const base = [v.q, v.level, '물리'].filter(Boolean).join(' ');
+    const kinds = v.type ? [v.type] : ['개념 강의', '기출 문제 풀이', '실험', '애니메이션'];
+    const out = $('videoOutput'); out.className = '';
+    out.innerHTML = `<div class="card"><span class="tag">YouTube 검색</span><h3>'${esc(v.q)}'</h3>
+      ${kinds.map(k => link(yt(base + ' ' + k), k)).join('')}
+      ${link(yt(v.q + ' physics explained'), '영어 강의')}</div>`;
+  });
+  // 2. 문제 찾기
+  const BANK = [{"unit": "운동", "level": "기초", "key": "속도 등가속도 직선", "tag": "운동 · 기초", "q": "정지해 있던 물체가 3 m/s²의 일정한 가속도로 4초 동안 움직였다. 4초 때의 속력은?", "options": ["7 m/s", "12 m/s", "24 m/s", "48 m/s"], "ans": 1, "concepts": [{"name": "등가속도 운동", "desc": "속도가 1초마다 일정하게 변하는 운동이다."}], "formulas": ["v = v_0 + at"], "steps": ["v_0 = 0, a = 3 m/s², t = 4 s", "v = 0 + 3×4 = 12 m/s"], "pitfall": "이동 거리(24 m)와 속력을 헷갈리지 마세요.", "svg": ""}, {"unit": "운동", "level": "응용", "key": "이동거리 등가속도", "tag": "운동 · 응용", "q": "정지 상태에서 출발해 등가속도 직선 운동하는 물체가 4초 동안 32 m를 이동했다. 가속도의 크기는?", "options": ["2 m/s²", "4 m/s²", "8 m/s²", "16 m/s²"], "ans": 1, "concepts": [{"name": "등가속도 운동", "desc": "처음 속도가 0이면 이동 거리는 시간의 제곱에 비례한다."}], "formulas": ["s = v_0t + ⟦1|2⟧at²"], "steps": ["32 = ⟦1|2⟧×a×4²", "32 = 8a 이므로 a = 4 m/s²"], "pitfall": "t를 제곱하는 것을 잊지 마세요.", "svg": ""}, {"unit": "운동", "level": "응용", "key": "자유낙하 낙하 중력", "tag": "운동 · 응용", "q": "높이 20 m에서 물체를 가만히 놓았다. 땅에 닿을 때까지 걸리는 시간은? (g = 10 m/s², 공기 저항 무시)", "options": ["1 s", "2 s", "4 s", "20 s"], "ans": 1, "concepts": [{"name": "자유 낙하", "desc": "중력만 받아 가속도 g로 떨어진다."}], "formulas": ["h = ⟦1|2⟧gt²"], "steps": ["20 = ⟦1|2⟧×10×t²", "t² = 4 이므로 t = 2 s"], "pitfall": "가만히 놓으면 처음 속도는 0입니다.", "svg": ""}, {"unit": "운동", "level": "심화", "key": "포물선 수평 던지기", "tag": "운동 · 심화", "q": "높이 45 m에서 물체를 수평으로 20 m/s의 속력으로 던졌다. 수평 도달 거리는? (g = 10 m/s², 공기 저항 무시)", "options": ["30 m", "45 m", "60 m", "90 m"], "ans": 2, "concepts": [{"name": "수평 방향 던지기", "desc": "수평은 등속, 연직은 자유 낙하로 나누어 본다."}], "formulas": ["h = ⟦1|2⟧gt², R = vt"], "steps": ["45 = 5t² 이므로 t = 3 s", "R = 20×3 = 60 m"], "pitfall": "수평 속력은 낙하 시간에 영향을 주지 않습니다.", "svg": ""}, {"unit": "힘과 에너지", "level": "기초", "key": "뉴턴 알짜힘 가속도", "tag": "힘과 에너지 · 기초", "q": "질량 2 kg인 물체에 10 N의 알짜힘이 작용한다. 가속도는?", "options": ["2 m/s²", "5 m/s²", "10 m/s²", "20 m/s²"], "ans": 1, "concepts": [{"name": "뉴턴 운동 제2법칙", "desc": "가속도는 알짜힘에 비례하고 질량에 반비례한다."}], "formulas": ["F = ma"], "steps": ["a = ⟦F|m⟧ = ⟦10|2⟧ = 5 m/s²"], "pitfall": "힘과 질량을 곱하지 마세요.", "svg": ""}, {"unit": "힘과 에너지", "level": "응용", "key": "빗면 경사면 마찰없음", "tag": "힘과 에너지 · 응용", "q": "경사각 30°인 마찰 없는 빗면에 물체를 놓았다. 물체의 가속도는? (g = 10 m/s²)", "options": ["5 m/s²", "8.7 m/s²", "10 m/s²", "0 m/s²"], "ans": 0, "concepts": [{"name": "빗면에서의 힘 분해", "desc": "중력 중 빗면에 나란한 성분 mg sinθ가 물체를 가속시킨다."}], "formulas": ["a = g sinθ"], "steps": ["mg sin30° = ma", "a = 10×0.5 = 5 m/s²"], "pitfall": "cos 성분은 수직항력과 비깁니다.", "svg": "\u003csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' font-size='16' fill='none' stroke='#14213d' stroke-width='2'>\u003cpath d='M40 170H360L40 40Z'/>\u003crect x='110' y='44' width='44' height='28' transform='rotate(22 132 58)'/>\u003ctext x='270' y='162' fill='#14213d' stroke='none'>30°\u003c/text>\u003ctext x='150' y='45' fill='#14213d' stroke='none'>m\u003c/text>\u003c/svg>"}, {"unit": "힘과 에너지", "level": "응용", "key": "역학적 에너지 보존 속력", "tag": "힘과 에너지 · 응용", "q": "높이 5 m에서 정지해 있던 물체가 마찰 없는 곡면을 따라 내려왔다. 바닥에서의 속력은? (g = 10 m/s²)", "options": ["5 m/s", "7 m/s", "10 m/s", "50 m/s"], "ans": 2, "concepts": [{"name": "역학적 에너지 보존", "desc": "마찰이 없으면 위치 에너지가 모두 운동 에너지로 바뀐다."}], "formulas": ["mgh = ⟦1|2⟧mv²"], "steps": ["10×5 = ⟦1|2⟧v²", "v² = 100 이므로 v = 10 m/s"], "pitfall": "질량은 양변에서 지워집니다.", "svg": ""}, {"unit": "힘과 에너지", "level": "응용", "key": "운동량 충돌 보존", "tag": "힘과 에너지 · 응용", "q": "2 kg의 물체가 6 m/s로 운동하다가 정지한 1 kg의 물체와 충돌해 한 덩어리가 되었다. 충돌 후 속력은?", "options": ["2 m/s", "3 m/s", "4 m/s", "6 m/s"], "ans": 2, "concepts": [{"name": "운동량 보존", "desc": "외부 힘이 없으면 충돌 전후 운동량의 합이 같다."}], "formulas": ["m_1v_1 = (m_1 + m_2)v"], "steps": ["2×6 = (2 + 1)v", "v = 4 m/s"], "pitfall": "이 충돌에서 운동 에너지는 보존되지 않습니다.", "svg": ""}, {"unit": "힘과 에너지", "level": "심화", "key": "빗면 마찰 일 에너지", "tag": "힘과 에너지 · 심화", "q": "경사각 30°인 빗면을 따라 물체가 정지 상태에서 4 m 미끄러졌다. 운동 마찰 계수가 ⟦√3|5⟧일 때 속력은? (g = 10 m/s²)", "options": ["2 m/s", "4 m/s", "√40 m/s", "8 m/s"], "ans": 1, "concepts": [{"name": "일과 에너지", "desc": "알짜힘이 한 일만큼 운동 에너지가 변한다."}], "formulas": ["a = g(sinθ − μ cosθ)"], "steps": ["a = 10(⟦1|2⟧ − ⟦√3|5⟧×⟦√3|2⟧) = 10(0.5 − 0.3) = 2 m/s²", "v² = 2×2×4 = 16 이므로 v = 4 m/s"], "pitfall": "수직항력은 mg가 아니라 mg cosθ입니다.", "svg": "\u003csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' font-size='16' fill='none' stroke='#14213d' stroke-width='2'>\u003cpath d='M40 170H360L40 40Z'/>\u003crect x='110' y='44' width='44' height='28' transform='rotate(22 132 58)'/>\u003ctext x='270' y='162' fill='#14213d' stroke='none'>30°\u003c/text>\u003ctext x='150' y='45' fill='#14213d' stroke='none'>m\u003c/text>\u003c/svg>"}, {"unit": "열", "level": "기초", "key": "열역학 1법칙 내부에너지", "tag": "열 · 기초", "q": "기체가 열 100 J을 흡수하고 외부에 40 J의 일을 했다. 내부 에너지 변화량은?", "options": ["−60 J", "40 J", "60 J", "140 J"], "ans": 2, "concepts": [{"name": "열역학 제1법칙", "desc": "받은 열은 내부 에너지 증가와 외부에 한 일로 나뉜다."}], "formulas": ["Q = ΔU + W"], "steps": ["ΔU = Q − W", "ΔU = 100 − 40 = 60 J"], "pitfall": "기체가 한 일은 빼야 합니다.", "svg": ""}, {"unit": "열", "level": "응용", "key": "기체 일 압력 부피", "tag": "열 · 응용", "q": "압력이 2×10^5 Pa로 일정한 기체의 부피가 2×10^−3 m³ 늘었다. 기체가 한 일은?", "options": ["100 J", "200 J", "400 J", "800 J"], "ans": 2, "concepts": [{"name": "기체가 한 일", "desc": "압력이 일정하면 일은 압력과 부피 변화의 곱이다."}], "formulas": ["W = PΔV"], "steps": ["W = 2×10^5 × 2×10^−3 = 400 J"], "pitfall": "부피의 변화량을 사용합니다.", "svg": ""}, {"unit": "열", "level": "심화", "key": "열효율 카르노 열기관", "tag": "열 · 심화", "q": "고온 T_H = 600 K, 저온 T_c = 300 K 사이에서 작동하는 이상적인 열기관의 최대 효율은?", "options": ["25%", "50%", "75%", "100%"], "ans": 1, "concepts": [{"name": "카르노 효율", "desc": "열기관 효율의 이론적 한계는 두 온도로 정해진다."}], "formulas": ["e = 1 − ⟦T_c|T_H⟧"], "steps": ["e = 1 − ⟦300|600⟧ = 0.5 = 50%"], "pitfall": "온도는 반드시 절대 온도(K)를 씁니다.", "svg": ""}, {"unit": "전자기", "level": "기초", "key": "옴의법칙 전류 저항 회로", "tag": "전자기 · 기초", "q": "저항 4 Ω에 12 V의 전압을 걸었다. 전류의 세기는?", "options": ["0.33 A", "3 A", "8 A", "48 A"], "ans": 1, "concepts": [{"name": "옴의 법칙", "desc": "전류는 전압에 비례하고 저항에 반비례한다."}], "formulas": ["I = ⟦V|R⟧"], "steps": ["I = ⟦12|4⟧ = 3 A"], "pitfall": "전압과 저항을 곱하지 마세요.", "svg": ""}, {"unit": "전자기", "level": "응용", "key": "직렬 회로 전압", "tag": "전자기 · 응용", "q": "2 Ω과 4 Ω 저항을 직렬로 12 V 전원에 연결했다. 4 Ω 저항에 걸리는 전압은?", "options": ["4 V", "6 V", "8 V", "12 V"], "ans": 2, "concepts": [{"name": "직렬 연결", "desc": "두 저항에 같은 전류가 흐른다."}], "formulas": ["V = IR"], "steps": ["I = ⟦12|2 + 4⟧ = 2 A", "V = 2×4 = 8 V"], "pitfall": "직렬에서는 저항이 클수록 전압이 큽니다.", "svg": "\u003csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' font-size='16' fill='none' stroke='#14213d' stroke-width='2'>\u003cpath d='M60 100V40H160M240 40H340V160H240M160 160H60V120M40 100H80M50 120H70'/>\u003crect x='160' y='28' width='80' height='24'/>\u003crect x='160' y='148' width='80' height='24'/>\u003ctext x='185' y='20' fill='#14213d' stroke='none'>2 Ω\u003c/text>\u003ctext x='185' y='195' fill='#14213d' stroke='none'>4 Ω\u003c/text>\u003ctext x='90' y='115' fill='#14213d' stroke='none'>12 V\u003c/text>\u003c/svg>"}, {"unit": "전자기", "level": "응용", "key": "전자기 유도 패러데이 코일", "tag": "전자기 · 응용", "q": "감은 수 10회인 코일을 지나는 자속이 0.5초 동안 0.2 Wb 변했다. 평균 유도 기전력의 크기는?", "options": ["0.4 V", "1 V", "4 V", "10 V"], "ans": 2, "concepts": [{"name": "패러데이 법칙", "desc": "자속이 빠르게 변할수록 유도 기전력이 크다."}], "formulas": ["V = N⟦ΔΦ|Δt⟧"], "steps": ["V = 10×⟦0.2|0.5⟧ = 4 V"], "pitfall": "감은 수 N을 빠뜨리지 마세요.", "svg": ""}, {"unit": "전자기", "level": "심화", "key": "유도 도선 자기장 기전력", "tag": "전자기 · 심화", "q": "0.5 T의 균일한 자기장에 수직인 평면에서, 길이 0.4 m의 도체 막대가 자기장과 막대에 모두 수직인 방향으로 10 m/s로 움직인다. 막대에 생기는 기전력은?", "options": ["0.2 V", "2 V", "5 V", "20 V"], "ans": 1, "concepts": [{"name": "운동 기전력", "desc": "도체가 자기장을 가로지르면 양 끝에 전압이 생긴다."}], "formulas": ["V = Blv"], "steps": ["V = 0.5×0.4×10 = 2 V"], "pitfall": "세 방향이 서로 수직일 때의 식입니다.", "svg": ""}, {"unit": "파동과 빛", "level": "기초", "key": "파동 속력 진동수 파장", "tag": "파동과 빛 · 기초", "q": "진동수 5 Hz, 파장 2 m인 파동의 속력은?", "options": ["0.4 m/s", "2.5 m/s", "7 m/s", "10 m/s"], "ans": 3, "concepts": [{"name": "파동의 속력", "desc": "한 번 진동할 때 파동은 한 파장만큼 나아간다."}], "formulas": ["v = fλ"], "steps": ["v = 5×2 = 10 m/s"], "pitfall": "나누지 않고 곱합니다.", "svg": ""}, {"unit": "파동과 빛", "level": "응용", "key": "굴절률 빛 유리", "tag": "파동과 빛 · 응용", "q": "굴절률 1.5인 유리 속에서 빛의 속력은? (진공에서 3×10^8 m/s)", "options": ["1.5×10^8 m/s", "2×10^8 m/s", "3×10^8 m/s", "4.5×10^8 m/s"], "ans": 1, "concepts": [{"name": "굴절률", "desc": "진공에서의 속력과 매질에서의 속력의 비이다."}], "formulas": ["n = ⟦c|v⟧"], "steps": ["v = ⟦c|n⟧ = 2×10^8 m/s"], "pitfall": "굴절률이 클수록 빛은 느립니다.", "svg": ""}, {"unit": "파동과 빛", "level": "응용", "key": "간섭 보강 상쇄 경로차", "tag": "파동과 빛 · 응용", "q": "같은 위상으로 진동하는 두 파원의 파장이 4 cm이다. 경로차가 10 cm인 점에서는 어떤 간섭이 일어나는가?", "options": ["보강 간섭", "상쇄 간섭", "간섭 없음", "진폭이 3배"], "ans": 1, "concepts": [{"name": "파동의 간섭", "desc": "경로차가 반파장의 홀수 배이면 상쇄된다."}], "formulas": ["상쇄: Δ = (m + ⟦1|2⟧)λ"], "steps": ["⟦10|4⟧ = 2.5", "반정수 배이므로 상쇄 간섭"], "pitfall": "두 파원의 위상이 반대라면 결과가 뒤바뀝니다.", "svg": ""}, {"unit": "파동과 빛", "level": "심화", "key": "영 이중슬릿 간섭 무늬", "tag": "파동과 빛 · 심화", "q": "이중 슬릿 실험에서 파장 600 nm, 슬릿 간격 0.3 mm, 스크린까지 거리 1 m일 때 이웃한 밝은 무늬 사이 간격은?", "options": ["0.2 mm", "2 mm", "5 mm", "20 mm"], "ans": 1, "concepts": [{"name": "이중 슬릿 간섭", "desc": "두 빛의 경로차에 따라 밝고 어두운 무늬가 반복된다."}], "formulas": ["Δx = ⟦Lλ|d⟧"], "steps": ["Δx = ⟦1×600×10^−9|0.3×10^−3⟧ = 2×10^−3 m = 2 mm"], "pitfall": "모든 단위를 m로 바꿔 계산하세요.", "svg": ""}, {"unit": "현대 물리", "level": "기초", "key": "광전효과 진동수 광자", "tag": "현대 물리 · 기초", "q": "광전 효과에서 금속의 문턱 진동수보다 큰 진동수의 빛을 세게 비추면 늘어나는 것은?", "options": ["광전자의 최대 운동 에너지", "광전자의 수", "문턱 진동수", "광자 한 개의 에너지"], "ans": 1, "concepts": [{"name": "광전 효과", "desc": "빛의 세기는 광자의 수, 진동수는 광자 한 개의 에너지를 정한다."}], "formulas": ["E = hf"], "steps": ["세기가 커지면 광자 수가 늘어난다.", "따라서 방출되는 광전자 수가 늘어난다."], "pitfall": "최대 운동 에너지는 진동수에 따라 달라집니다.", "svg": ""}, {"unit": "현대 물리", "level": "응용", "key": "광전효과 일함수 운동에너지", "tag": "현대 물리 · 응용", "q": "일함수가 2 eV인 금속에 광자 에너지가 5 eV인 빛을 비추었다. 광전자의 최대 운동 에너지는?", "options": ["2 eV", "3 eV", "5 eV", "7 eV"], "ans": 1, "concepts": [{"name": "일함수", "desc": "전자를 금속에서 떼어내는 데 필요한 최소 에너지이다."}], "formulas": ["E_k = hf − W"], "steps": ["E_k = 5 − 2 = 3 eV"], "pitfall": "일함수는 더하지 않고 뺍니다.", "svg": ""}, {"unit": "현대 물리", "level": "심화", "key": "물질파 드브로이 파장", "tag": "현대 물리 · 심화", "q": "입자의 운동량이 2배가 되면 드브로이 파장은 몇 배가 되는가?", "options": ["⟦1|4⟧배", "⟦1|2⟧배", "2배", "4배"], "ans": 1, "concepts": [{"name": "물질파", "desc": "움직이는 입자도 파동의 성질을 가진다."}], "formulas": ["λ = ⟦h|p⟧"], "steps": ["파장은 운동량에 반비례한다.", "p가 2배이면 λ는 ⟦1|2⟧배"], "pitfall": "운동 에너지가 2배인 경우와 구별하세요.", "svg": ""}];
+  function showProblems(list) {
+    const out = $('aiProblemOutput'); out.className = ''; out.innerHTML = '';
+    list.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const arr = v => Array.isArray(v) ? v : [];
+      const sec = (title, body) => body ? `<div class="sec"><b>${title}</b>${body}</div>` : '';
+      const ul = (tag, items) => items.length ? `<${tag}>${items.map(x => `<li>${x}</li>`).join('')}</${tag}>` : '';
+      const txt = v => v ? math(v) : '';
+      // 그림은 <img>로만 표시해서 안의 스크립트가 실행되지 않게 함
+      let svg = typeof item.svg === 'string' && item.svg.trim().startsWith('<svg') ? item.svg.trim() : '';
+      if (svg && !svg.includes('xmlns=')) svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+      card.innerHTML = `
+        <span class="tag">${esc(item.tag)}</span>
+        <h3>${math(item.q)}</h3>
+        ${svg ? `<img class="figure" alt="문제 상황 그림" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgSub(svg))}">` : ''}
+        <div>${item.options.map((o, i) => `<button type="button" class="quiz-option">${'①②③④'[i]} <span>${math(o)}</span></button>`).join('')}</div>
+        <div class="explanation"><strong>💡 정답 ${'①②③④'[item.ans]} · 해설</strong>
+          ${sec('📘 쓰이는 개념', ul('ul', arr(item.concepts).map(c => `<strong>${txt(c?.name)}</strong>: ${txt(c?.desc)}`)))}
+          ${sec('📐 필요한 공식', ul('ul', arr(item.formulas).map(txt)))}
+          ${sec('🔎 주어진 것과 구할 것', txt(item.given))}
+          ${sec('✏️ 단계별 풀이', ul('ol', arr(item.steps).map(txt)) || txt(item.exp))}
+          ${sec('❌ 다른 보기가 틀린 이유', txt(item.wrong))}
+        </div>
+        <div class="pitfall"><strong>⚠️ 헷갈리기 쉬운 점</strong><br>${math(item.pitfall || '')}</div>`;
+      card.querySelector('.figure')?.addEventListener('error', e => e.target.remove());
+      const btns = card.querySelectorAll('.quiz-option');
+      btns.forEach((b, i) => b.addEventListener('click', () => {
+        btns.forEach(x => x.disabled = true);
+        b.classList.add(i === item.ans ? 'correct' : 'wrong');
+        btns[item.ans].classList.add('correct');
+        card.querySelector('.explanation').style.display = 'block';
+        card.querySelector('.pitfall').style.display = 'block';
+      }));
+      out.appendChild(card);
+    });
+  }
+
+  // 숫자를 바꿔 새 문제를 만드는 틀 (AI 없이 계산)
+  const pick = (...a) => a[Math.floor(Math.random() * a.length)];
+  const num = x => String(Math.round(x * 100) / 100);
+  function make(g) {
+    const [q, answer, unit, wrongs, formula, steps] = g.make();
+    const vals = [num(answer)];
+    [...wrongs, answer * 2, answer / 2, answer * 4, answer + 1, answer + 2, answer + 3].forEach(w => {
+      const v = num(w);
+      if (vals.length < 4 && Number.isFinite(w) && w > 0 && !vals.includes(v)) vals.push(v);
+    });
+    const order = vals.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    return { unit: g.unit, level: g.level, tag: `${g.name} · ${g.level}`, q, options: order.map(v => v + unit), ans: order.indexOf(vals[0]),
+      concepts: [{ name: g.name, desc: g.desc }], formulas: [formula], steps, pitfall: g.pitfall, svg: '' };
+  }
+  const G = (unit, level, name, key, desc, pitfall, fn) => ({ unit, level, name, key, desc, pitfall, make: fn });
+  const GEN = [
+    G('운동','기초','등가속도 운동','속도 속력 가속도 직선','속도가 일정하게 변하는 운동','처음 속도를 빠뜨리지 마세요.', () => { const u=pick(0,2,4,5), a=pick(2,3,4,5), t=pick(2,3,4,5,6);
+      return [`처음 속력 ${u} m/s인 물체가 ${a} m/s²의 일정한 가속도로 ${t}초 동안 직선 운동했다. 나중 속력은?`, u+a*t, ' m/s', [a*t, u+a, u*t+a], 'v = v_0 + at', [`v = ${u} + ${a}×${t} = ${u+a*t} m/s`]]; }),
+    G('운동','응용','등가속도 이동 거리','변위 거리 가속도 직선','시간에 따라 이동 거리가 늘어나는 정도를 구한다','t를 제곱하세요.', () => { const u=pick(2,4,6,10), a=pick(2,4,6), t=pick(2,3,4,5), s=u*t+a*t*t/2;
+      return [`처음 속력 ${u} m/s인 물체가 ${a} m/s²로 ${t}초 동안 가속했다. 이동 거리는?`, s, ' m', [u*t, u*t+a*t*t, a*t*t/2], 's = v_0t + ⟦1|2⟧at²', [`s = ${u}×${t} + ⟦1|2⟧×${a}×${t}² = ${s} m`]]; }),
+    G('운동','응용','자유 낙하','낙하 중력 높이','중력만 받아 떨어지는 운동','처음 속도는 0입니다.', () => { const t=pick(1,2,3,4,5), h=5*t*t;
+      return [`높이 ${h} m에서 물체를 가만히 놓았다. 땅에 닿을 때까지 걸리는 시간은? (g = 10 m/s²)`, t, ' s', [h/10, t*t, t+1], 'h = ⟦1|2⟧gt²', [`${h} = 5t²`, `t = ${t} s`]]; }),
+    G('운동','심화','수평으로 던진 운동','포물선 수평 도달거리','수평은 등속, 연직은 자유 낙하','수평 속력은 낙하 시간과 무관합니다.', () => { const t=pick(2,3,4), v=pick(5,10,15,20), h=5*t*t;
+      return [`높이 ${h} m에서 물체를 수평 방향으로 ${v} m/s로 던졌다. 수평 도달 거리는? (g = 10 m/s²)`, v*t, ' m', [v, h, v*t*2], 'R = vt', [`${h} = 5t² 이므로 t = ${t} s`, `R = ${v}×${t} = ${v*t} m`]]; }),
+    G('힘과 에너지','기초','뉴턴 운동 법칙','힘 알짜힘 질량 가속도 F=ma','알짜힘은 질량과 가속도의 곱','힘과 질량을 곱하지 마세요.', () => { const m=pick(2,4,5,8), a=pick(2,3,4,5,6), F=m*a;
+      return [`질량 ${m} kg인 물체에 ${F} N의 알짜힘이 작용한다. 가속도는?`, a, ' m/s²', [F*m, F-m, m/F], 'F = ma', [`a = ⟦${F}|${m}⟧ = ${a} m/s²`]]; }),
+    G('힘과 에너지','응용','빗면 운동','경사면 마찰 힘분해','중력의 빗면 성분이 물체를 가속시킨다','빗면 방향은 sin, 수직 방향은 cos입니다.', () => { const mu=pick(0.1,0.2,0.25,0.5), a=10*(0.6-mu*0.8);
+      return [`sinθ = 0.6, cosθ = 0.8인 빗면에서 물체가 미끄러져 내려간다. 운동 마찰 계수가 ${mu}일 때 가속도는? (g = 10 m/s²)`, a, ' m/s²', [6, 10*(0.6+mu*0.8), 10*(0.8-mu*0.6)], 'a = g(sinθ − μcosθ)', [`a = 10(0.6 − ${mu}×0.8) = ${num(a)} m/s²`]]; }),
+    G('힘과 에너지','응용','역학적 에너지 보존','위치에너지 운동에너지 속력','마찰이 없으면 위치 에너지가 운동 에너지로 바뀐다','질량은 약분됩니다.', () => { const v=pick(4,6,10,20), h=v*v/20;
+      return [`높이 ${num(h)} m에서 정지해 있던 물체가 마찰 없는 면을 따라 내려왔다. 바닥에서의 속력은? (g = 10 m/s²)`, v, ' m/s', [10*h, v*v, v+2], 'mgh = ⟦1|2⟧mv²', [`v² = 2×10×${num(h)} = ${v*v}`, `v = ${v} m/s`]]; }),
+    G('힘과 에너지','응용','운동량 보존','충돌 합체','외부 힘이 없으면 운동량의 합이 일정','합쳐진 질량을 사용하세요.', () => { const m1=pick(1,2,3), m2=pick(1,2,3), v=pick(2,3,4,6), u=v*(m1+m2);
+      return [`질량 ${m1} kg인 물체가 ${u} m/s로 운동해 정지한 ${m2} kg의 물체와 충돌한 뒤 한 덩어리가 되었다. 충돌 후 속력은?`, m1*u/(m1+m2), ' m/s', [u, u/2, m1*u/m2], 'm_1v_1 = (m_1 + m_2)v', [`${m1}×${u} = ${m1+m2}v`, `v = ${num(m1*u/(m1+m2))} m/s`]]; }),
+    G('열','기초','열역학 제1법칙','내부에너지 열 일','받은 열은 내부 에너지 증가와 한 일로 나뉜다','한 일은 뺍니다.', () => { const W=pick(20,30,40,50), d=pick(30,60,80,100), Q=W+d;
+      return [`기체가 열 ${Q} J을 흡수하고 외부에 ${W} J의 일을 했다. 내부 에너지 증가량은?`, d, ' J', [Q+W, W, Q], 'ΔU = Q − W', [`ΔU = ${Q} − ${W} = ${d} J`]]; }),
+    G('열','심화','열기관 효율','카르노 온도 효율','이상 기관의 효율은 두 절대 온도로 정해진다','섭씨가 아닌 K를 씁니다.', () => { const H=pick(400,500,600,800), r=pick(0.2,0.25,0.4,0.5), C=H*(1-r);
+      return [`고온 ${H} K, 저온 ${num(C)} K 사이에서 작동하는 이상적인 열기관의 효율은?`, r*100, '%', [(1-r)*100, 100, r*50], 'e = 1 − ⟦T_c|T_H⟧', [`e = 1 − ⟦${num(C)}|${H}⟧ = ${r} = ${num(r*100)}%`]]; }),
+    G('전자기','기초','옴의 법칙','전류 전압 저항 회로','전류는 전압에 비례하고 저항에 반비례','곱하지 말고 나눕니다.', () => { const R=pick(2,3,4,5,6), I=pick(2,3,4), V=R*I;
+      return [`저항 ${R} Ω에 ${V} V의 전압을 걸었다. 전류의 세기는?`, I, ' A', [V*R, V-R, R/V], 'I = ⟦V|R⟧', [`I = ⟦${V}|${R}⟧ = ${I} A`]]; }),
+    G('전자기','응용','직렬 회로','저항 전압 전류 회로','직렬 저항에는 같은 전류가 흐른다','합성 저항은 더합니다.', () => { const a=pick(2,3,4), b=pick(5,6,8), I=pick(1,2,3), V=I*(a+b);
+      return [`${a} Ω과 ${b} Ω 저항을 직렬로 ${V} V 전원에 연결했다. ${b} Ω 저항에 걸리는 전압은?`, I*b, ' V', [I*a, V, V/2], 'V = IR', [`I = ⟦${V}|${a+b}⟧ = ${I} A`, `V = ${I}×${b} = ${I*b} V`]]; }),
+    G('전자기','응용','전자기 유도','패러데이 코일 자속 기전력','자속 변화가 빠를수록 유도 기전력이 크다','감은 수를 곱하세요.', () => { const N=pick(10,20,50,100), d=pick(0.1,0.2,0.4), t=pick(0.2,0.5,2), V=N*d/t;
+      return [`감은 수 ${N}회인 코일의 자속이 ${t}초 동안 ${d} Wb 변했다. 평균 유도 기전력은?`, V, ' V', [d/t, N*d*t, N*d], 'V = N⟦ΔΦ|Δt⟧', [`V = ${N}×⟦${d}|${t}⟧ = ${num(V)} V`]]; }),
+    G('파동과 빛','기초','파동의 속력','진동수 파장 주기','한 주기에 한 파장 나아간다','진동수와 파장을 곱합니다.', () => { const f=pick(2,4,5,10,20), L=pick(3,5,6,8);
+      return [`진동수 ${f} Hz, 파장 ${L} m인 파동의 속력은?`, f*L, ' m/s', [L/f, f+L, f/L], 'v = fλ', [`v = ${f}×${L} = ${f*L} m/s`]]; }),
+    G('파동과 빛','응용','빛의 굴절','굴절률 속력','굴절률이 클수록 매질 속 빛은 느리다','c를 n으로 나눕니다.', () => { const n=pick(1.2,1.25,1.5,2,2.5);
+      return [`굴절률 ${n}인 매질에서 빛의 속력은 몇 ×10^8 m/s인가? (c = 3×10^8 m/s)`, 3/n, '×10^8 m/s', [3*n, 3, n], 'v = ⟦c|n⟧', [`v = ⟦3×10^8|${n}⟧ = ${num(3/n)}×10^8 m/s`]]; }),
+    G('파동과 빛','심화','이중 슬릿 간섭','영 간섭 무늬 간격','무늬 간격은 파장과 거리에 비례','단위를 맞추세요.', () => { const L=pick(1,2), l=pick(400,500,600), d=pick(0.2,0.5,1), x=L*l*1e-6/d*1000/1;
+      return [`파장 ${l} nm, 슬릿 간격 ${d} mm, 스크린까지 거리 ${L} m인 이중 슬릿 실험에서 밝은 무늬 간격은?`, x, ' mm', [x*10, x/10, x*2], 'Δx = ⟦Lλ|d⟧', [`Δx = ⟦${L}×${l}×10^−9|${d}×10^−3⟧ m = ${num(x)} mm`]]; }),
+    G('현대 물리','응용','광전 효과','일함수 광자 운동에너지','광자 에너지에서 일함수를 뺀 만큼이 최대 운동 에너지','일함수는 뺍니다.', () => { const W=pick(2,2.5,3), K=pick(1,1.5,2,4), E=W+K;
+      return [`일함수가 ${W} eV인 금속에 에너지 ${E} eV인 광자를 비추었다. 광전자의 최대 운동 에너지는?`, K, ' eV', [E+W, E, W], 'E_k = hf − W', [`E_k = ${E} − ${W} = ${K} eV`]]; }),
+  ];
+  const wordsOf = () => $('quizRequest').value.toLowerCase().split(/[\s,]+/)
+    .map(w => w.replace(/(문제|관련|개념|찾아줘|주세요)/g, '')).filter(Boolean);
+  const matching = () => {
+    const unit = $('quizUnit').value, level = $('quizLevel').value, words = wordsOf();
+    return GEN.filter(g => (!unit || g.unit === unit) && (!level || g.level === level)
+      && words.every(w => [g.unit, g.name, g.key].join(' ').toLowerCase().replace(/ /g, '').includes(w)));
+  };
+  function fresh() {
+    const pool = matching();
+    if (!pool.length) return;
+    const start = Math.floor(Math.random() * pool.length);
+    showProblems(Array.from({ length: 5 }, (_, i) => make(pool[(start + i) % pool.length])));
+    $('aiProblemOutput').insertAdjacentHTML('afterbegin', '<p style="font-weight:800;margin:0">새로 만든 문제 5개</p>');
+    $('aiProblemOutput').scrollIntoView({ behavior: 'smooth' });
+  }
+  $('btnFresh').addEventListener('click', fresh);
+  function find() {
+    $('btnFresh').hidden = !matching().length;
+    const unit = $('quizUnit').value, level = $('quizLevel').value;
+    const words = $('quizRequest').value.toLowerCase().split(/[\s,]+/)
+      .map(w => w.replace(/(문제|관련|찾아줘|주세요)/g, '')).filter(Boolean);
+    const list = BANK.filter(p => (!unit || p.unit === unit) && (!level || p.level === level)
+      && words.every(w => [p.tag, p.q, p.key, ...p.concepts.map(x => x.name)].join(' ').toLowerCase().includes(w)));
+    const out = $('aiProblemOutput');
+    if (!list.length && matching().length) return fresh();
+    if (!list.length) {
+      const q = $('quizRequest').value.trim() || unit;
+      out.innerHTML = `<div class="empty-state">조건에 맞는 문제가 없습니다. 검색어를 줄이거나 단원·난이도를 '전체'로 바꿔 보세요.<br><a href="https://www.google.com/search?q=${encodeURIComponent(q + ' 물리 문제')}" target="_blank" rel="noopener">Google에서 '${esc(q)}' 문제 찾기</a></div>`;
+      return;
+    }
+    showProblems(list);
+    out.insertAdjacentHTML('afterbegin', `<p style="font-weight:800;margin:0">문제 ${list.length}개</p>`);
+  }
+  $('quizRequest').addEventListener('input', () => {
+    $('btnFresh').hidden = !matching().length;
+    $('webSearch').href = 'https://www.google.com/search?q=' + encodeURIComponent(($('quizRequest').value.trim() + ' 물리 기출문제').trim());
+  });
+  $('btnFind').addEventListener('click', find);
+  $('quizRequest').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) find(); });
+  $('quizUnit').addEventListener('change', find);
+  $('quizLevel').addEventListener('change', find);
+  find();
+
+  // 4. 세부 변수 조절 시뮬레이션 엔진
+  const simCanvas = $('simCanvas'), ctx = simCanvas ? simCanvas.getContext('2d') : null;
+  const graphCanvas = $('graphCanvas'), gCtx = graphCanvas ? graphCanvas.getContext('2d') : null;
+  let isRunning = false, animId = null, t = 0;
+  let historyData = [];
+
+  // 파라미터 값 저장 객체
+  const params = { v0: 10, a: 2, theta: 45, L: 1.5, m: 2, k: 0.1, r: 50, omega: 2, waveA: 20 };
+
+  function renderParamsUI() {
+    const area = $('simParamsArea');
+    if (!area) return;
+    const mode = $('simSelect').value;
+    area.innerHTML = '';
+
+    if (mode === 'acc') {
+      area.innerHTML = `
+        <div class="param-group">초기속도 v₀: <input type="range" id="p_v0" min="0" max="30" value="${params.v0}"><span id="v_v0">${params.v0}</span> m/s</div>
+        <div class="param-group">가속도 a: <input type="range" id="p_a" min="0" max="10" value="${params.a}"><span id="v_a">${params.a}</span> m/s²</div>
+      `;
+    } else if (mode === 'projectile') {
+      area.innerHTML = `
+        <div class="param-group">발사속도 v₀: <input type="range" id="p_v0" min="10" max="50" value="${params.v0}"><span id="v_v0">${params.v0}</span> m/s</div>
+        <div class="param-group">발사각 θ: <input type="range" id="p_theta" min="15" max="75" value="${params.theta}"><span id="v_theta">${params.theta}</span>°</div>
+      `;
+    } else if (mode === 'pendulum') {
+      area.innerHTML = `
+        <div class="param-group">줄 길이 L: <input type="range" id="p_L" min="0.5" max="3" step="0.1" value="${params.L}"><span id="v_L">${params.L}</span>m</div>
+      `;
+    } else if (mode === 'freefall') {
+      area.innerHTML = `
+        <div class="param-group">질량 m: <input type="range" id="p_m" min="1" max="10" value="${params.m}"><span id="v_m">${params.m}</span>kg</div>
+        <div class="param-group">공기저항 k: <input type="range" id="p_k" min="0" max="0.5" step="0.05" value="${params.k}"><span id="v_k">${params.k}</span></div>
+      `;
+    } else if (mode === 'circular') {
+      area.innerHTML = `
+        <div class="param-group">반지름 R: <input type="range" id="p_r" min="30" max="80" value="${params.r}"><span id="v_r">${params.r}</span>px</div>
+        <div class="param-group">각속도 ω: <input type="range" id="p_omega" min="1" max="5" step="0.5" value="${params.omega}"><span id="v_omega">${params.omega}</span> rad/s</div>
+      `;
+    } else if (mode === 'wave') {
+      area.innerHTML = `
+        <div class="param-group">진폭 A: <input type="range" id="p_waveA" min="5" max="35" value="${params.waveA}"><span id="v_waveA">${params.waveA}</span>px</div>
+      `;
+    }
+
+    // 이벤트 리스너 바인딩
+    area.querySelectorAll('input[type=range]').forEach(input => {
+      input.addEventListener('input', (e) => {
+        const key = e.target.id.replace('p_', '');
+        params[key] = parseFloat(e.target.value);
+        const valSpan = $(`v_${key}`);
+        if (valSpan) valSpan.textContent = params[key];
+        resetSim();
+      });
+    });
+  }
+
+  function resizeCanvas() {
+    if (simCanvas && graphCanvas) {
+      simCanvas.width = simCanvas.clientWidth || 600;
+      graphCanvas.width = graphCanvas.clientWidth || 600;
+    }
+  }
+
+  function initSimulation() {
+    resizeCanvas();
+    renderParamsUI();
+    resetSim();
+  }
+
+  function resetSim() {
+    isRunning = false;
+    if (animId) cancelAnimationFrame(animId);
+    if ($('btnSimPlay')) $('btnSimPlay').textContent = '▶ 실행';
+    t = 0; historyData = [];
+    drawSim(); drawGraph();
+    if ($('simInfo')) $('simInfo').textContent = `t = 0.00s | 데이터 준비 완료`;
+  }
+
+  function drawSim() {
+    if (!ctx) return;
+    const w = simCanvas.width, h = simCanvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const mode = $('simSelect').value;
+
+    if (mode === 'acc') {
+      const x = params.v0 * t + 0.5 * params.a * t * t; // m
+      const v = params.v0 + params.a * t;
+      ctx.beginPath(); ctx.strokeStyle = '#cbd5e1'; ctx.moveTo(0, h - 30); ctx.lineTo(w, h - 30); ctx.stroke();
+      ctx.beginPath(); ctx.arc(Math.min(30 + x * 3, w - 20), h - 45, 14, 0, Math.PI * 2); ctx.fillStyle = '#2446d8'; ctx.fill();
+      if ($('simInfo')) $('simInfo').textContent = `[등가속도] t = ${t.toFixed(2)}s | 위치 x = ${x.toFixed(1)}m | 속도 v = ${v.toFixed(1)}m/s`;
+      if (isRunning) historyData.push({t, val: v});
+    } else if (mode === 'projectile') {
+      const rad = params.theta * Math.PI / 180;
+      const vx = params.v0 * Math.cos(rad), vy = params.v0 * Math.sin(rad);
+      const x = vx * t * 4;
+      const y = (vy * t - 0.5 * 9.8 * t * t) * 4;
+      ctx.beginPath(); ctx.strokeStyle = '#cbd5e1'; ctx.moveTo(0, h - 20); ctx.lineTo(w, h - 20); ctx.stroke();
+      ctx.beginPath(); ctx.arc(30 + x, Math.max(10, h - 20 - y), 10, 0, Math.PI * 2); ctx.fillStyle = '#f59e0b'; ctx.fill();
+      if ($('simInfo')) $('simInfo').textContent = `[포물선] t = ${t.toFixed(2)}s | x = ${(x/4).toFixed(1)}m | 높이 y = ${Math.max(0, y/4).toFixed(1)}m`;
+      if (isRunning) historyData.push({t, val: Math.max(0, y/4)});
+    } else if (mode === 'pendulum') {
+      const angle = 0.5 * Math.cos((Math.sqrt(9.8 / params.L)) * t);
+      const cx = w / 2, cy = 20, length = params.L * 60;
+      const bx = cx + length * Math.sin(angle);
+      const by = cy + length * Math.cos(angle);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.strokeStyle = '#475569'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(bx, by, 16, 0, Math.PI * 2); ctx.fillStyle = '#10b981'; ctx.fill();
+      if ($('simInfo')) $('simInfo').textContent = `[단진자] t = ${t.toFixed(2)}s | 각도 θ = ${(angle*180/Math.PI).toFixed(1)}°`;
+      if (isRunning) historyData.push({t, val: angle*20});
+    } else if (mode === 'circular') {
+      const cx = w/2, cy = h/2;
+      const angle = params.omega * t;
+      const bx = cx + params.r * Math.cos(angle);
+      const by = cy + params.r * Math.sin(angle);
+      ctx.beginPath(); ctx.arc(cx, cy, params.r, 0, Math.PI * 2); ctx.strokeStyle = '#e2e8f0'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(bx, by, 12, 0, Math.PI * 2); ctx.fillStyle = '#8b5cf6'; ctx.fill();
+      if ($('simInfo')) $('simInfo').textContent = `[원운동] t = ${t.toFixed(2)}s | 각속도 ω = ${params.omega} rad/s`;
+      if (isRunning) historyData.push({t, val: params.r});
+    } else if (mode === 'freefall') {
+      // m dv/dt = mg - kv
+      const m = params.m, k = params.k, g = 9.8;
+      const v = k > 0 ? (m*g/k) * (1 - Math.exp(-k*t/m)) : g*t;
+      const d = k > 0 ? (m*g/k) * (t - (m/k) * (1 - Math.exp(-k*t/m))) : 0.5*g*t*t;
+      ctx.beginPath(); ctx.arc(w/2, Math.min(20 + d*2, h - 14), 12, 0, Math.PI*2); ctx.fillStyle = '#ef4444'; ctx.fill();
+      if ($('simInfo')) $('simInfo').textContent = `[낙하] t = ${t.toFixed(2)}s | 낙하 거리 ${d.toFixed(1)}m | 속도 ${v.toFixed(1)}m/s`;
+      if (isRunning) historyData.push({t, val: v});
+    } else {
+      const A = params.waveA, mid = h/2;
+      const y1 = x => A * Math.sin(x*0.04 - t*4), y2 = x => A * Math.sin(x*0.05 + t*4);
+      [[y1,'#93c5fd',1],[y2,'#fca5a5',1],[x => y1(x)+y2(x),'#2446d8',2.5]].forEach(([f,c,lw]) => {
+        ctx.beginPath(); ctx.strokeStyle = c; ctx.lineWidth = lw;
+        for (let x = 0; x <= w; x += 2) x ? ctx.lineTo(x, mid - f(x)) : ctx.moveTo(x, mid - f(x));
+        ctx.stroke();
+      });
+      ctx.lineWidth = 1;
+      if ($('simInfo')) $('simInfo').textContent = `[파동 중첩] t = ${t.toFixed(2)}s | 파랑+빨강 = 보라(합성파)`;
+      if (isRunning) historyData.push({t, val: y1(w/2) + y2(w/2)});
+    }
+  }
+
+  function drawGraph() {
+    if (!gCtx) return;
+    const w = graphCanvas.width, h = graphCanvas.height;
+    gCtx.clearRect(0, 0, w, h);
+    gCtx.beginPath(); gCtx.strokeStyle = '#e2e8f0'; gCtx.moveTo(30, 10); gCtx.lineTo(30, h - 20); gCtx.lineTo(w - 10, h - 20); gCtx.stroke();
+    if (historyData.length < 2) return;
+    gCtx.beginPath(); gCtx.strokeStyle = '#2446d8'; gCtx.lineWidth = 2;
+    const tMax = Math.max(10, t), vMax = Math.max(1, ...historyData.map(p => Math.abs(p.val)));
+    historyData.forEach((pt, i) => {
+      const gx = 30 + (pt.t / tMax) * (w - 40);
+      const gy = (h/2) - (pt.val / vMax) * (h/2 - 20);
+      if (i === 0) gCtx.moveTo(gx, gy); else gCtx.lineTo(gx, gy);
+    });
+    gCtx.stroke();
+  }
+
+  function loop() {
+    if (!isRunning) return;
+    t += 0.02 * parseFloat($('simSpeed').value || 1);
+    drawSim(); drawGraph();
+    animId = requestAnimationFrame(loop);
+  }
+
+  if ($('btnSimPlay')) {
+    $('btnSimPlay').addEventListener('click', () => {
+      isRunning = !isRunning;
+      $('btnSimPlay').textContent = isRunning ? '❚❚ 일시정지' : '▶ 실행';
+      if (isRunning) loop();
+    });
+  }
+  if ($('btnSimReset')) $('btnSimReset').addEventListener('click', resetSim);
+  if ($('simSelect')) {
+    $('simSelect').addEventListener('change', () => {
+      renderParamsUI();
+      resetSim();
+    });
+  }
+
+  renderParamsUI();
+  resizeCanvas();
+});
+
+</script>
+</body>
+</html>
